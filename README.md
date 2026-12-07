@@ -25,11 +25,11 @@ Trabalho em equipe com **branches por funcionalidade, Pull Requests, code review
 
 ---
 
-## Projeto em destaque
+## Projetos em destaque
 
-### 📐 [Agenda do Engenheiro Civil](https://github.com/lucascp05/agenda-engenheiro-civil) — *projeto individual, Sistemas Distribuídos*
+### 📐 [Agenda do Engenheiro Civil](https://github.com/lucascp05/agenda-engenheiro-civil)
 
-Sistema de agendamento para um engenheiro civil e topógrafo autônomo (serviços de topografia, CAR, INCRA e projetos). O cliente abre um pedido descrevendo o serviço e como chegar ao imóvel; o profissional analisa, pede informações quando necessário e marca a visita; o cliente acompanha tudo em **Meus pedidos**.
+Sistema de agendamento desenvolvido para um engenheiro civil e topógrafo autônomo (serviços de topografia, CAR, INCRA e projetos). O cliente abre um pedido descrevendo o serviço e como chegar ao imóvel; o profissional analisa, pede informações quando necessário e marca a visita; o cliente acompanha tudo em **Meus pedidos**.
 
 - **Arquitetura em três camadas:** React + TypeScript (servido por Nginx) → API NestJS → PostgreSQL 17 via Prisma, cada camada em seu contêiner com Docker Compose e rede interna isolada para o banco
 - **Autenticação própria:** JWT vinculado a sessões revogáveis no banco (8 h), versão de sessão por conta, hash de senha com **scrypt**, troca obrigatória de senha no primeiro acesso e integração com **AWS Cognito**
@@ -41,26 +41,40 @@ Sistema de agendamento para um engenheiro civil e topógrafo autônomo (serviço
 
 [Site no ar](https://lucas.grupo-04.sd.ufersa.dev.br/) · [Health check da API](https://api.lucas.grupo-04.sd.ufersa.dev.br/saude) · [Arquitetura](https://github.com/lucascp05/agenda-engenheiro-civil/blob/main/docs/arquitetura.md) · [Referência da API](https://github.com/lucascp05/agenda-engenheiro-civil/blob/main/docs/api.md)
 
+### 🧵 [CosturaOS](https://github.com/Gil4s/Project-Eng-Soft) — *produto entregue a uma empresa real · equipe de 5 pessoas*
+
+Sistema de ordens de serviço vendido para uma oficina de conserto e manutenção de máquinas de costura e bordar. Substituiu o controle em papel (talão, caderno e etiqueta colada na máquina) por um **app desktop para o balcão** e um **portal web** em que o cliente acompanha o serviço pelo celular, sem login.
+
+- **O problema resolvido:** acessórios perdidos na devolução, bancada superlotada, fila única que travava consertos rápidos (~40 min) atrás de complexos (~4 h), clientes ligando para saber se a máquina estava pronta e falta de histórico técnico
+- **Funcionalidades:** clientes e máquinas com histórico pelo número de série, abertura de OS com número único e checklist de acessórios, triagem por tempo de serviço, bancada Kanban com 8 estados auditados, orçamento em centavos, agenda de capacidade em mapa de calor, aviso de retirada por WhatsApp, pagamento e termo de garantia de 90 dias
+- **Minha atuação — back-end e regras de negócio:** casos de uso e camada de acesso a dados (`application/` e `infrastructure/`), abertura de OS, transições de status e histórico, cálculo de orçamento, mensagem do WhatsApp, pagamento e garantia, com testes unitários usando mocks do Supabase
+- **Arquitetura:** monorepo npm em camadas (Clean Architecture simplificada) com domínio compartilhado entre desktop e portal, 11 ADRs e modelagem UML/DER
+- **Dados e segurança:** Supabase (PostgreSQL) com 11 migrações, Row Level Security, triggers, RPCs para gravação atômica da OS, Realtime e rate limit por IP no portal
+- **Entrega:** instalador Windows com atualização automática assinada (Ed25519), CI/CD no GitHub Actions e Conventional Commits
+
+**Stack:** TypeScript, React 19, Tauri v2 (Rust), Supabase, PostgreSQL, TanStack Query, React Hook Form, Zod, Tailwind CSS, shadcn/ui, Vitest, Vercel · [Portal no ar](https://costuraos-portal.vercel.app)
+
+### 🐾 [Unidos por Patinhas](https://github.com/carcaraufersa/partinhas) — *em desenvolvimento · equipe*
+
+Plataforma para uma ONG que trabalha com **doação de ração e adoção de animais**. Conecta quem quer adotar aos animais disponíveis e organiza o processo de adoção, da solicitação à aprovação.
+
+- **Domínio:** usuários com papéis (`OWNER`, `ADMIN`, `USER`), animais com status (disponível, em processo, adotado) e solicitações de adoção com fluxo de análise (pendente, em análise, aprovada, recusada)
+- **Minha atuação — back-end:** PostgreSQL com Docker e variáveis de ambiente, modelagem do banco e integração do Prisma ao NestJS, módulo de adoção, cadastro de adotante, perfil e troca de senha autenticados, DTOs de resposta que não expõem dados sensíveis, `ValidationPipe` global e testes de endpoint
+- **Processo:** cada tarefa nasce em um card no Taiga, com branch própria, Pull Request e code review antes de entrar na `main`
+
+**Stack:** NestJS, TypeScript, Prisma, PostgreSQL, JWT, Passport, bcrypt, class-validator, Jest, Docker · app em React Native (Expo)
+
 ---
 
 ## Outros projetos
 
-### Projetos em equipe
-
-| Projeto | O que é | Minha atuação | Stack |
-| --- | --- | --- | --- |
-| [**CosturaOS**](https://github.com/Gil4s/Project-Eng-Soft) | Gestão de ordens de serviço para uma oficina real de máquinas de costura e bordar: app desktop de balcão + portal web para o cliente acompanhar a OS pelo celular | **Back-end e regras de negócio:** camada de acesso a dados de clientes, equipamentos e OS, com testes usando mocks do Supabase | TypeScript, React, Supabase, PostgreSQL, Tauri, Vitest |
-| [**Unidos por Patinhas**](https://github.com/carcaraufersa/partinhas) | Plataforma de adoção de animais (projeto de extensão da UFERSA) | **Back-end:** configuração do PostgreSQL com Docker, modelagem com Prisma, módulo de adoção, cadastro de adotante, perfil e troca de senha autenticados, DTOs e testes | NestJS, Prisma, PostgreSQL, JWT, Passport, bcrypt, Jest, Docker |
-
-### Projetos pessoais e acadêmicos
-
 | Projeto | Descrição | Stack |
 | --- | --- | --- |
 | [**Placar360**](https://github.com/lucascp05/placar360) | Central de futebol com placares ao vivo, calendário, páginas de partidas e times e alertas de gols. Agrega OpenLigaDB, ESPN e API-Football, com cache em disco e atualização em tempo real por **Server-Sent Events** | Node.js (`node:http`), JavaScript, HTML, CSS, SSE, GitHub Actions, Render |
-| [**Pac Arena**](https://github.com/lucascp05/jogonline-sd) | Jogo multiplayer estilo Pac-Man com estado mantido no servidor e eventos enviados para fila na AWS | Node.js, Express, Socket.IO, AWS SQS, Docker, ECS |
+| [**Pac Arena**](https://github.com/lucascp05/jogonline-sd) | Jogo multiplayer estilo Pac-Man com estado mantido no servidor e eventos publicados em fila na AWS | Node.js, Express, Socket.IO, AWS SQS, Docker, ECS |
 | [**Todo Backend**](https://github.com/lucascp05/todo-backend) | API REST de tarefas com DTOs validados e testes; migrada de Prisma para TypeORM | NestJS, TypeORM, PostgreSQL, class-validator, Jest |
 | [**Todo Frontend**](https://github.com/lucascp05/todo-frontend) | Quadro Kanban com arrastar e soltar entre colunas, edição, barra de progresso e animações | React, TypeScript, Vite, Tailwind CSS, dnd-kit, Framer Motion, Axios |
-| [**Memória Cluster**](https://github.com/lucascp05/memoria-cluster) | Jogo de adivinhação empacotado em imagem Docker **multi-stage** servida pelo Nginx | React, TypeScript, Vite, Docker, Nginx |
+| [**Acerte o Número**](https://github.com/lucascp05/memoria-cluster) | Jogo de adivinhação empacotado em imagem Docker **multi-stage** servida pelo Nginx | React, TypeScript, Vite, Docker, Nginx |
 | [**Arquitetura Distribuída**](https://github.com/lucascp05/arquitetura-distribuida) | Cliente React consumindo API REST pública, publicado no AWS Amplify | React, Vite, AWS Amplify |
 | [**Maratona Java**](https://github.com/lucascp05/maratona-java) | Exercícios e anotações de estudo em Java | Java |
 | [**Jogo do Dado**](https://github.com/lucascp05/jogo-do-dado) | Jogo de dados em linha de comando | C |
@@ -129,8 +143,6 @@ Git · GitHub · Pull Requests e code review · Conventional Commits · Taiga ·
 ## Formação
 
 **Bacharelado em Tecnologia da Informação** — Universidade Federal Rural do Semi-Árido (UFERSA), campus Pau dos Ferros (RN) · *em andamento*
-
-Disciplinas ligadas aos projetos acima: Engenharia de Software, Banco de Dados, Sistemas Distribuídos, Programação Orientada a Objetos, Algoritmos e Estruturas de Dados, Métodos Formais.
 
 ---
 
